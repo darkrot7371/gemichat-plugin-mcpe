@@ -1,35 +1,154 @@
-# GemiChat 1.2.2 — PocketMine-MP API 2.0.0 (MCPE 0.15.10)
+# GemiChat — MCPE 0.15.10 Chat Plugin
 
-This build targets PocketMine-MP 1.6dev servers reporting API 2.0.0, commonly used for Minecraft: PE 0.15.10. It is a compatibility conversion of the supplied GemiChat 1.2.2 source.
+[![MCPE](https://img.shields.io/badge/MCPE-0.15.10-brightgreen)](#compatibility) [![PocketMine API](https://img.shields.io/badge/PocketMine--MP%20API-2.0.0-blue)](#compatibility) [![PHP](https://img.shields.io/badge/PHP-based-777BB4?logo=php&logoColor=white)](#) [![Chat Only](https://img.shields.io/badge/Plugin-Chat%20Only-informational)](#chat-only--no-server-control)
 
-## Install
+**GemiChat** brings Google Gemini AI chat to Minecraft: Pocket Edition **0.15.10** servers running PocketMine-MP API **2.0.0**.
 
-1. Stop the PocketMine server.
-2. Back up the existing `plugins/GemiChat/` data folder if it contains a config/API key.
-3. Remove or move the old GemiChat PHAR from `plugins/` so that only one GemiChat copy is loaded.
-4. Copy `GemiChat_0.15.10_API2.0.0.phar` into `plugins/`.
-5. Start the server once. The plugin creates its data folder and `config.yml`.
-6. Stop the server, put your Gemini API key in the generated `config.yml` under `api-key`, then start the server again.
-7. Run `/gemichat Hello` in chat or console.
+Type a message with `/gemichat <message>` and receive Gemini's text reply in your in-game chat.
 
-Do not share the API key or upload the configured `config.yml`.
+> [!IMPORTANT]
+> **GemiChat is a chat-only plugin.** It is not an administration tool, player-control plugin, world editor, or server-management system. Gemini's reply is displayed as text; it is never executed as a server command.
+>
+> This release is intended **only for MCPE 0.15.10 servers using PocketMine-MP API 2.0.0**. It is not advertised as compatible with newer PocketMine-MP or other MCPE versions.
 
-## Network note
+## Features
 
-The plugin first tries PHP's normal DNS resolver. If that fails, it attempts DNS-over-HTTPS using cURL `CURLOPT_RESOLVE`, and keeps TLS certificate and hostname verification enabled. This requires the PHP/cURL build to provide `CURLOPT_RESOLVE` and to be able to make HTTPS connections. The bundled `cacert.pem` is extracted into the plugin data folder at startup.
+- Chat with Gemini AI from your MCPE server.
+- One player command: `/gemichat <message>`.
+- Receive Gemini's response in your own in-game chat.
+- Sends requests asynchronously.
+- 15-second default per-player cooldown.
+- Maximum of 3 simultaneous pending requests.
+- Configurable Gemini model, timeout, cooldown, prompt length, and response token limit.
+- DNS-over-HTTPS fallback for supported PHP/cURL environments when normal DNS resolution fails.
+- Bundled CA certificate file for verified HTTPS connections.
 
-If `/gemichat` still fails with a network/certificate error, this is separate from the API-version conversion. The server's cURL/TLS capabilities and network path need to be diagnosed; the plugin deliberately does not disable TLS verification.
+## Chat only — no server control
 
-## Compatibility/testing
+GemiChat has one purpose: **send a player's text prompt to Gemini and show Gemini's text response to that player.**
 
-- Manifest API target: `2.0.0`.
-- PHP source syntax was checked with the build environment's PHP CLI.
-- PHAR contents, plugin manifest, and SHA-256 signature were checked after packaging.
-- It has not been executed inside the user's Android PocketMine server, so runtime network success cannot be guaranteed from the build environment.
+It does **not**:
 
-## Chat messages and timeout
+- Grant, remove, or change OP status.
+- Grant or revoke administrative privileges.
+- Change a player's game mode, inventory, health, position, or permissions.
+- Teleport, kick, ban, or otherwise control players.
+- Execute console commands or run commands suggested by Gemini.
+- Place, break, or edit blocks, or modify worlds.
+- Change server settings or manage the server.
 
-- `/help` lists `/gemichat` with the description: `Ask Gemini anything.`
-- Every joining player receives a green notice: `GemiChat is enabled! Use /gemichat <message> to ask Gemini anything.`
-- `timeout-seconds` accepts values from 5 to 120. The previous build silently capped it at 30 seconds; this build allows a configured value of 100 seconds.
-- The Gemini request uses HTTP/1.1 and disables `Expect: 100-continue` for compatibility with older Android cURL builds. It does not automatically resend a timed-out POST, to avoid accidentally sending duplicate paid API requests.
+The only command registered by this plugin is `/gemichat`. Its `gemichat.command` permission node is only for access to that chat command (default: `true`); **it does not grant OP or server-administration powers**.
+
+When a player joins, the plugin sends a short chat notice explaining how to use `/gemichat`. On first startup, it also creates its own plugin configuration and extracts its CA certificate into the GemiChat data folder. These are plugin support files; they are not changes to the world, players, or server settings.
+
+## Compatibility
+
+| Component | Target |
+|---|---|
+| Minecraft | **Pocket Edition 0.15.10 only** |
+| Server software | PocketMine-MP (legacy 1.6dev line) |
+| PocketMine-MP API | **2.0.0** |
+| Plugin version | 1.2.2 |
+| Language | PHP |
+| AI service | Google Gemini API |
+
+## Download
+
+**Download the compiled PHAR:**
+
+[![Download GemiChat PHAR](https://img.shields.io/badge/Download-GemiChat%20PHAR-1684D8?style=for-the-badge)](https://www.mediafire.com/file/9tw1otlagzwqfpn/GemiChat_0.15.10_.phar/file)
+
+[Download GemiChat_0.15.10_.phar from MediaFire](https://www.mediafire.com/file/9tw1otlagzwqfpn/GemiChat_0.15.10_.phar/file)
+
+The release package also includes the supplied `.phar` file and PHP source files.
+
+## How to setup this plugin
+
+### Requirements
+
+- A PocketMine-MP server for **MCPE 0.15.10** using **API 2.0.0**.
+- Internet access from the device running the server.
+- A valid Gemini API key.
+- PHP cURL support. The DNS fallback also requires `CURLOPT_RESOLVE` support in the PHP/cURL build.
+
+### Installation
+
+1. Stop your PocketMine-MP server.
+2. Download the GemiChat `.phar` from the MediaFire link above (or use the `.phar` included in this ZIP package).
+3. Copy the `.phar` file into your server's `plugins` folder.
+4. Start the server once. GemiChat will create its plugin data folder and default `config.yml`.
+5. Stop the server and open `plugins/GemiChat/config.yml`.
+6. Add your Gemini API key to the `api-key` setting.
+7. Save the file and start the server again.
+8. Join the server and try this command:
+
+   ```text
+   /gemichat Hello!
+   ```
+
+GemiChat sends your message to Gemini and returns the AI's text response in your in-game chat.
+
+### Configuration
+
+The default `plugins/GemiChat/config.yml` looks like this:
+
+```yaml
+api-key: ""
+model: "gemini-3.8-flash"
+timeout-seconds: 60
+cooldown-seconds: 15
+max-prompt-length: 300
+max-output-tokens: 512
+```
+
+| Setting | Default | Purpose |
+|---|---:|---|
+| `api-key` | Empty | Your Gemini API key. Required for requests. |
+| `model` | `gemini-3.8-flash` | Primary Gemini model ID. |
+| `timeout-seconds` | `60` | Request timeout (5–120 seconds). |
+| `cooldown-seconds` | `15` | Delay between a player's requests. |
+| `max-prompt-length` | `300` | Maximum prompt length in characters. |
+| `max-output-tokens` | `512` | Maximum response tokens requested. |
+
+**Keep your API key private.** Do not upload a configured `config.yml` containing your key to a public GitHub repository or share it with other players.
+
+## Command
+
+| Command | Description |
+|---|---|
+| `/gemichat <message>` | Ask Gemini a question and receive its text reply in chat. |
+
+No other player-management or server-control commands are added by GemiChat.
+
+## Troubleshooting
+
+**GemiChat says the API key is missing**  
+Open `plugins/GemiChat/config.yml`, add a valid key under `api-key`, save, and restart the server.
+
+**The plugin cannot connect to Gemini**  
+Check the server device's internet connection, API key, model availability, and Google API access. Confirm that PHP cURL and `CURLOPT_RESOLVE` are available if the normal DNS resolver is failing.
+
+**The command says you do not have permission**  
+Check whether your server's permission setup allows the `gemichat.command` permission node. This node only controls access to `/gemichat`; it is not an OP permission.
+
+**The request times out or the service returns an error**  
+Check the network connection, API key, selected model, and Gemini API availability/usage limits.
+
+## YouTube Tutorial
+
+**Tutorial is coming soon on my YouTube channel!**
+
+Subscribe to **Dark Rot** for MCPE content, JavaScript mods, and plugin tutorials:
+
+[![Dark Rot YouTube Channel](https://img.shields.io/badge/YouTube-Dark%20Rot-red?style=for-the-badge&logo=youtube)](https://youtube.com/@darkrot7371?si=9H6Xu2wCCSwf17CO)
+
+[Visit Dark Rot on YouTube](https://youtube.com/@darkrot7371?si=9H6Xu2wCCSwf17CO)
+
+## Creator
+
+**Dark Rot**  
+A new Youtuber. who makes among us videos and more gaming. 
+
+## Support the project
+
+If GemiChat is useful to you, please consider giving this repository a ⭐ **Star**. Your support helps more MCPE players discover the plugin and encourages future development.
