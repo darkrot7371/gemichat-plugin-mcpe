@@ -1,0 +1,18 @@
+# Add your NEW Gemini API key here after installing the plugin.
+# Never upload this file or share its contents publicly.
+api-key: ""
+
+# Primary Gemini API model ID. If this returns HTTP 503, the plugin tries other supported Flash models.
+model: "gemini-3.8-flash"
+
+# Each request runs asynchronously. You can set 5 to 120 seconds.
+timeout-seconds: 60
+
+# Per-player cooldown to limit abuse on public servers.
+cooldown-seconds: 15
+
+# Maximum prompt length in Unicode characters.
+max-prompt-length: 300
+
+# Maximum output tokens requested from Gemini.
+max-output-tokens: 512
