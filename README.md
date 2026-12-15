@@ -1,8 +1,8 @@
-# GemiChat — MCPE 0.15.10 Chat Plugin
+# GemiChat — MCPE 0.15.10 PHP Source Code
 
-[![MCPE](https://img.shields.io/badge/MCPE-0.15.10-brightgreen)](#compatibility) [![PocketMine API](https://img.shields.io/badge/PocketMine--MP%20API-2.0.0-blue)](#compatibility) [![PHP](https://img.shields.io/badge/PHP-based-777BB4?logo=php&logoColor=white)](#) [![Chat Only](https://img.shields.io/badge/Plugin-Chat%20Only-informational)](#chat-only--no-server-control)
+[![MCPE](https://img.shields.io/badge/MCPE-0.15.10-brightgreen)](#compatibility) [![PocketMine API](https://img.shields.io/badge/PocketMine--MP%20API-2.0.0-blue)](#compatibility) [![PHP](https://img.shields.io/badge/PHP-based-777BB4?logo=php&logoColor=white)](#) [![Chat Only](https://img.shields.io/badge/Plugin-Chat%20Only-informational)](#chat-only--no-server-control) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](#license)
 
-**GemiChat** brings Google Gemini AI chat to Minecraft: Pocket Edition **0.15.10** servers running PocketMine-MP API **2.0.0**.
+**GemiChat** is a PHP-based chat plugin for Minecraft: Pocket Edition **0.15.10** servers running PocketMine-MP API **2.0.0**. This GitHub repository contains the plugin's PHP source code.
 
 Type a message with `/gemichat <message>` and receive Gemini's text reply in your in-game chat.
 
@@ -52,6 +52,16 @@ When a player joins, the plugin sends a short chat notice explaining how to use 
 | Language | PHP |
 | AI service | Google Gemini API |
 
+## Source Code
+
+This repository is for the **PHP source code** of GemiChat. The main plugin files are:
+
+- `src/gemichat/GemiChat.php` — plugin entry point and chat command handling.
+- `src/gemichat/GemiChatRequestTask.php` — asynchronous Gemini request handling.
+- `plugin.yml` — plugin metadata and command/permission declaration.
+- `resources/config.yml` — default plugin configuration.
+- `resources/cacert.pem` — CA certificates used for HTTPS verification.
+
 ## Download
 
 **Download the compiled PHAR:**
@@ -60,7 +70,6 @@ When a player joins, the plugin sends a short chat notice explaining how to use 
 
 [Download GemiChat_0.15.10_.phar from MediaFire](https://www.mediafire.com/file/9tw1otlagzwqfpn/GemiChat_0.15.10_.phar/file)
 
-The release package also includes the supplied `.phar` file and PHP source files.
 
 ## How to setup this plugin
 
@@ -74,7 +83,7 @@ The release package also includes the supplied `.phar` file and PHP source files
 ### Installation
 
 1. Stop your PocketMine-MP server.
-2. Download the GemiChat `.phar` from the MediaFire link above (or use the `.phar` included in this ZIP package).
+2. Download the GemiChat `.phar` from the MediaFire link above.
 3. Copy the `.phar` file into your server's `plugins` folder.
 4. Start the server once. GemiChat will create its plugin data folder and default `config.yml`.
 5. Stop the server and open `plugins/GemiChat/config.yml`.
@@ -138,7 +147,7 @@ Check the network connection, API key, selected model, and Gemini API availabili
 
 **Tutorial is coming soon on my YouTube channel!**
 
-Subscribe to **Dark Rot** for MCPE content, JavaScript mods, and plugin tutorials:
+Subscribe to **Dark Rot** for MCPE,Among Us more. content, 
 
 [![Dark Rot YouTube Channel](https://img.shields.io/badge/YouTube-Dark%20Rot-red?style=for-the-badge&logo=youtube)](https://youtube.com/@darkrot7371?si=9H6Xu2wCCSwf17CO)
 
@@ -147,8 +156,12 @@ Subscribe to **Dark Rot** for MCPE content, JavaScript mods, and plugin tutorial
 ## Creator
 
 **Dark Rot**  
-A new Youtuber. who makes among us videos and more gaming. 
-
+A new Youtuber. (me) who makes among us videos and more gaming videos like mcpe Polyfield etc. also will make js mod for mcpe 0.15.10 and mcpe 0.15.10 server plugin like Gemichat
 ## Support the project
 
 If GemiChat is useful to you, please consider giving this repository a ⭐ **Star**. Your support helps more MCPE players discover the plugin and encourages future development.
+
+
+## License
+
+This project is licensed under the **MIT License**.
