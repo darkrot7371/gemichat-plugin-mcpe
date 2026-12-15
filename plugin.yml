@@ -1,0 +1,15 @@
+name: GemiChat
+main: gemichat\GemiChat
+version: 1.2.2
+api: 2.0.0
+author: Community
+description: Ask Gemini AI questions from MCPE chat.
+commands:
+  gemichat:
+    description: Ask Gemini anything.
+    usage: "/gemichat <message>"
+    permission: gemichat.command
+permissions:
+  gemichat.command:
+    description: Allows a player to ask Gemini AI questions
+    default: true
