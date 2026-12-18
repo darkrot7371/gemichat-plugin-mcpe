@@ -82,9 +82,21 @@ class GemiChat extends PluginBase implements Listener{
         }
     }
 
-    /** Send the help tip to each player when they join the server. */
+    /** Return the requested word-by-word Dark Rot branding colors. */
+    private function getBrandingText(){
+        return TextFormat::DARK_GREEN . "Made "
+            . TextFormat::RED . "by "
+            . TextFormat::GREEN . "Dark "
+            . TextFormat::BLACK . "Rot"
+            . TextFormat::RESET;
+    }
+
+    /** Send the help tip and Dark Rot credit when a player joins. */
     public function onPlayerJoin(PlayerJoinEvent $event){
-        $event->getPlayer()->sendMessage(TextFormat::GREEN . "GemiChat is enabled! Use /gemichat <message> to ask Gemini anything.");
+        $event->getPlayer()->sendMessage(
+            TextFormat::GREEN . "GemiChat is enabled! Use /gemichat <message> to ask Gemini anything. "
+            . $this->getBrandingText()
+        );
     }
 
     public function onCommand(CommandSender $sender, Command $command, $label, array $args){
@@ -99,6 +111,7 @@ class GemiChat extends PluginBase implements Listener{
 
         if(count($args) === 0){
             $sender->sendMessage(TextFormat::YELLOW . "Usage: /gemichat <message>");
+            $sender->sendMessage($this->getBrandingText());
             return true;
         }
 
@@ -169,6 +182,7 @@ class GemiChat extends PluginBase implements Listener{
             $error = isset($result["message"]) ? (string) $result["message"] : "Unknown API error.";
             if($sender !== null){
                 $sender->sendMessage(TextFormat::RED . "Gemini request failed: " . $error);
+                $sender->sendMessage($this->getBrandingText());
             }else{
                 $this->getLogger()->warning("Gemini request failed: " . $error);
             }
@@ -193,6 +207,7 @@ class GemiChat extends PluginBase implements Listener{
             foreach($lines as $line){
                 $sender->sendMessage(TextFormat::AQUA . "[Gemini] " . TextFormat::WHITE . $line);
             }
+            $sender->sendMessage($this->getBrandingText());
         }else{
             foreach($lines as $line){
                 $this->getLogger()->info("[Gemini] " . $line);
