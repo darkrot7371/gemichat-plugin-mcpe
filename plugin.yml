@@ -2,11 +2,11 @@ name: GemiChat
 main: gemichat\GemiChat
 version: 1.2.2
 api: 2.0.0
-author: Community
+author: Dark Rot
 description: Ask Gemini AI questions from MCPE chat.
 commands:
   gemichat:
-    description: Ask Gemini anything.
+    description: "Ask Gemini anything. §2Made §cby §aDark §0Rot"
     usage: "/gemichat <message>"
     permission: gemichat.command
 permissions:
