@@ -66,7 +66,7 @@ This repository is for the **PHP source code** of GemiChat. The main plugin file
 
 **Download the compiled PHAR:**
 
-[![Download GemiChat PHAR](https://img.shields.io/badge/Download-GemiChat%20PHAR-1684D8?style=for-the-badge)](https://www.mediafire.com/file/9tw1otlagzwqfpn/GemiChat_0.15.10_.phar/file)
+[![Download GemiChat PHAR](https://img.shields.io/badge/Download-GemiChat%20PHAR-1684D8?style=for-the-badge)](https://www.mediafire.com/file/fzwvtmggyhc3g3p/GemiChat_DarkRot_Fixed_v1.2.2.phar/file)
 
 [Download GemiChat_0.15.10_.phar from MediaFire](https://www.mediafire.com/file/9tw1otlagzwqfpn/GemiChat_0.15.10_.phar/file)
 
